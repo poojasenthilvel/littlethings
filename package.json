@@ -1,0 +1,33 @@
+{
+  "name": "project-planner-desktop",
+  "version": "1.0.0",
+  "description": "A persistent personal planner built with Electron and SQLite",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "web": "node server.js",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.1",
+    "electron": "^35.7.5",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1"
+  },
+  "build": {
+    "appId": "com.pooja.projectplanner",
+    "productName": "Project Planner",
+    "npmRebuild": false,
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

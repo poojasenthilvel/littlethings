@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — LittleThings Project Planner</title>
+<link rel="canonical" href="https://littlethings.com/">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .auth-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 28px 18px;
+  }
+  .auth-shell {
+    width: min(920px, 100%);
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .auth-intro {
+    background: #eef1e9;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 34px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+  }
+  .auth-domain {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4b6e5b;
+    background: #dfeae2;
+    padding: 6px 12px;
+    border-radius: 20px;
+    width: fit-content;
+    text-decoration: none;
+  }
+  .auth-intro h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 32px;
+    line-height: 1.25;
+    font-weight: 500;
+    margin: 22px 0 12px;
+    color: var(--ink);
+  }
+  .auth-intro p {
+    color: #65685e;
+    line-height: 1.6;
+    margin: 0 0 16px;
+  }
+  .auth-features {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: #4f554c;
+    font-size: 13px;
+  }
+  .auth-features li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .auth-features span {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: #3f855f;
+    color: #fff;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .auth-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+  }
+  .auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #f2f1eb;
+    padding: 5px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+  }
+  .auth-tab {
+    border: 0;
+    background: transparent;
+    padding: 10px 14px;
+    border-radius: 9px;
+    font: inherit;
+    font-weight: 600;
+    color: #71746a;
+    cursor: pointer;
+    transition: .15s;
+  }
+  .auth-tab.active {
+    background: #fffefa;
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+  }
+  .auth-card h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+  }
+  .auth-sub {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .auth-error {
+    background: #f9e6e4;
+    border: 1px solid #ecc6c1;
+    color: #8f4740;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    margin-bottom: 14px;
+  }
+  .auth-submit {
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px 16px;
+  }
+  .auth-note {
+    margin-top: 16px;
+    font-size: 11px;
+    color: #8b8d83;
+    text-align: center;
+    line-height: 1.5;
+  }
+  @media (max-width: 780px) {
+    .auth-shell {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body class="auth-page">
+  <div class="auth-shell">
+    <section class="auth-intro">
+      <div>
+        <div class="brand" style="margin-bottom: 22px;">
+          <span class="brand-mark">☷</span>
+          <span>Project Planner</span>
+        </div>
+        <a class="auth-domain" href="https://littlethings.com" target="_blank" rel="noopener noreferrer">✦ littlethings.com</a>
+        <h1>A quiet space for the little things that build your day.</h1>
+        <p>Sign in or create an account to keep your routines, completed activity records, calendar notes, projects, and dreams saved permanently under your own account.</p>
+      </div>
+      <ul class="auth-features">
+        <li><span>✓</span> Click activity boxes to record your progress &amp; change color</li>
+        <li><span>✓</span> Every calendar date records completed activities &amp; date notes</li>
+        <li><span>✓</span> Your data stays safely stored in your account across logins</li>
+      </ul>
+    </section>
+
+    <section class="auth-card">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="tabSignin" data-auth-tab="signin">Sign in</button>
+        <button type="button" class="auth-tab" id="tabSignup" data-auth-tab="signup">Create account</button>
+      </div>
+
+      <div id="authError" class="auth-error hidden" role="alert"></div>
+
+      <form id="signinForm">
+        <h2>Welcome back</h2>
+        <p class="auth-sub">Sign in to open all data saved under your account.</p>
+        <label class="form-field">Email address
+          <input id="signinEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label class="form-field">Password
+          <input id="signinPassword" type="password" autocomplete="current-password" placeholder="Your password" required>
+        </label>
+        <button type="submit" class="primary auth-submit" id="signinBtn">Sign in</button>
+      </form>
+
+      <form id="signupForm" class="hidden">
+        <h2>Create your account</h2>
+        <p class="auth-sub">Start your personal planner space. Nothing is ever overwritten between accounts.</p>
+        <label class="form-field">Your name
+          <input id="signupName" type="text" autocomplete="name" placeholder="Pooja" required>
+        </label>
+        <label class="form-field">Email address
+          <input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label class="form-field">Password (at least 6 characters)
+          <input id="signupPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Create a password" required>
+        </label>
+        <button type="submit" class="primary auth-submit" id="signupBtn">Create account &amp; enter</button>
+      </form>
+
+      <p class="auth-note">Each account keeps its own private planner database. Sign out and sign back in anytime to view your saved records.</p>
+    </section>
+  </div>
+
+<script>
+const $ = s => document.querySelector(s);
+const tabSignin = $('#tabSignin');
+const tabSignup = $('#tabSignup');
+const signinForm = $('#signinForm');
+const signupForm = $('#signupForm');
+const authError = $('#authError');
+
+function showError(msg) {
+  authError.textContent = msg;
+  authError.classList.remove('hidden');
+}
+
+function clearError() {
+  authError.textContent = '';
+  authError.classList.add('hidden');
+}
+
+function switchAuthTab(mode) {
+  clearError();
+  const isSignin = mode === 'signin';
+  tabSignin.classList.toggle('active', isSignin);
+  tabSignup.classList.toggle('active', !isSignin);
+  signinForm.classList.toggle('hidden', !isSignin);
+  signupForm.classList.toggle('hidden', isSignin);
+}
+
+tabSignin.onclick = () => switchAuthTab('signin');
+tabSignup.onclick = () => switchAuthTab('signup');
+
+async function submitAuth(url, payload, btn, idleLabel) {
+  clearError();
+  btn.disabled = true;
+  btn.textContent = 'Please wait…';
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      showError(data.error || 'Could not complete request. Please try again.');
+      return;
+    }
+    window.location.href = '/';
+  } catch {
+    showError('Could not reach the server. Make sure the website server is running.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = idleLabel;
+  }
+}
+
+signinForm.onsubmit = e => {
+  e.preventDefault();
+  submitAuth(
+    '/api/auth/login',
+    {
+      email: $('#signinEmail').value.trim(),
+      password: $('#signinPassword').value
+    },
+    $('#signinBtn'),
+    'Sign in'
+  );
+};
+
+signupForm.onsubmit = e => {
+  e.preventDefault();
+  submitAuth(
+    '/api/auth/signup',
+    {
+      name: $('#signupName').value.trim(),
+      email: $('#signupEmail').value.trim(),
+      password: $('#signupPassword').value
+    },
+    $('#signupBtn'),
+    'Create account & enter'
+  );
+};
+</script>
+</body>
+</html>

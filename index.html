@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Planner</title>
+<link rel="canonical" href="https://littlethings.com/">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">☷</span><span>Project Planner</span></div>
+  <div class="top-date" id="topDate"></div>
+  <div class="top-clock" id="topClock">21:54</div>
+  <div class="user-menu hidden" id="userMenu">
+    <span class="user-pill" id="userNamePill"></span>
+    <button type="button" class="secondary signout-btn" id="signoutBtn">Sign out</button>
+  </div>
+</header>
+<nav class="nav" aria-label="Main navigation">
+  <button type="button" class="nav-item active" data-view="home">⌂ <span>Home</span></button>
+  <button type="button" class="nav-item" data-view="daily">☷ <span>Daily log</span></button>
+  <button type="button" class="nav-item" data-view="projects">▤ <span>Projects</span></button>
+  <button type="button" class="nav-item" data-view="calendar">▦ <span>Calendar</span></button>
+  <button type="button" class="nav-item" data-view="timer">◷ <span>Timer</span></button>
+  <button type="button" class="nav-item" data-view="lucid">☾ <span>Lucid</span></button>
+  <button type="button" class="nav-item" data-view="epic">✦ <span>Epic stuff</span></button>
+</nav>
+<main id="app">
+  <section class="view active" id="view-home">
+    <div class="section-heading"><div><p class="eyebrow">YOUR SPACE</p><h1>Home</h1><p class="subheading">A little structure for the life you want to build.</p></div><button type="button" class="primary" id="addSchedule">＋ Add activity</button></div>
+    <div class="home-layout">
+      <div class="panel schedule-panel">
+        <div class="panel-title"><div><h2>Today’s rhythm</h2><p>Plan the day, and click the box after each activity when you finish it.</p></div><span class="today-pill" id="todayPill"></span></div>
+        <div class="schedule-head"><span>TIME</span><span>ACTIVITY</span><span>DONE</span><span></span></div>
+        <div id="scheduleRows"></div>
+        <p class="hint">Tip: click the box after every activity to mark it done—the box changes color and automatically records it on today’s Calendar date.</p>
+      </div>
+      <aside class="side-stack">
+        <div class="panel quote-panel"><span class="sparkle">✦</span><p class="eyebrow">A GENTLE REMINDER</p><h2>Small steps still move you forward.</h2><p>Make room for rest, focus, and a little magic.</p></div>
+        <div class="panel mini-stats">
+          <p class="eyebrow">YOUR PLANNER</p>
+          <div class="stat-line"><span>Done today</span><strong id="doneTodayCount">0 / 0</strong></div>
+          <div class="stat-line"><span>Projects</span><strong id="projectCount">0</strong></div>
+          <div class="stat-line"><span>Epic stuff done</span><strong id="epicCount">0</strong></div>
+          <div class="stat-line"><span>Calendar records</span><strong id="calendarCount">0</strong></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="view" id="view-daily">
+    <div class="section-heading"><div><p class="eyebrow">CHECK IN WITH YOURSELF</p><h1>Daily log</h1><p class="subheading">Capture the day as it actually happened.</p></div><button type="button" class="primary" data-add="daily">＋ New entry</button></div>
+    <div class="panel">
+      <div class="table-toolbar">
+        <div class="tabs">
+          <button type="button" class="tab selected" data-daily-tab="all">All entries</button>
+          <button type="button" class="tab" data-daily-tab="calendar">▦ Calendar</button>
+          <button type="button" class="tab" data-daily-tab="dates">Dates</button>
+        </div>
+        <span class="muted">Saved privately on this computer</span>
+      </div>
+      <div id="dailyDateFilterBar" class="filter-bar hidden">
+        <label>Filter by date <input type="date" id="dailyFilterDate"></label>
+        <button type="button" class="secondary" id="dailyFilterClear">Show all dates</button>
+      </div>
+      <div id="dailyTableWrap" class="table-wrap"><table><thead><tr><th>Date</th><th>Mood</th><th>Summary</th><th></th></tr></thead><tbody id="dailyRows"></tbody></table></div>
+      <div id="dailyCalendarWrap" class="hidden">
+        <div class="calendar-controls compact">
+          <button type="button" class="icon-button" id="dailyPrevMonth">‹</button>
+          <h2 id="dailyMonthLabel"></h2>
+          <button type="button" class="icon-button" id="dailyNextMonth">›</button>
+          <button type="button" class="secondary" id="dailyTodayBtn">Today</button>
+        </div>
+        <div class="calendar-grid" id="dailyCalendarGrid"></div>
+      </div>
+    </div>
+  </section>
+  <section class="view" id="view-projects">
+    <div class="section-heading"><div><p class="eyebrow">MAKE IT HAPPEN</p><h1>Project Planner</h1><p class="subheading">Keep track of projects, deadlines, and the next small step.</p></div><button type="button" class="primary" data-add="projects">＋ New project</button></div>
+    <div class="panel">
+      <div class="table-toolbar">
+        <div class="tabs">
+          <button type="button" class="tab selected" data-project-tab="all">▤ All</button>
+          <button type="button" class="tab" data-project-tab="In progress">In progress</button>
+          <button type="button" class="tab" data-project-tab="Completed">Completed</button>
+        </div>
+        <span class="muted">Click a status pill to cycle it, or click a title to edit</span>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Status</th><th>Project</th><th>Deadline</th><th>Notes</th><th></th></tr></thead><tbody id="projectRows"></tbody></table></div>
+    </div>
+  </section>
+  <section class="view" id="view-calendar">
+    <div class="section-heading"><div><p class="eyebrow">DATES THAT MATTER</p><h1>Calendar</h1><p class="subheading">Every completed activity is recorded on its date. Click any date to view records and save a note for that date.</p></div><button type="button" class="primary" id="addCalendarNoteBtn">＋ Add note</button></div>
+    <div class="panel calendar-panel">
+      <div class="calendar-controls"><button type="button" class="icon-button" id="prevMonth">‹</button><h2 id="monthLabel"></h2><button type="button" class="icon-button" id="nextMonth">›</button><button type="button" class="primary" id="todayButton">Today</button></div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+      <div class="calendar-legend">
+        <span class="legend-item"><span class="legend-dot activity-dot"></span> Completed activity record</span>
+        <span class="legend-item"><span class="legend-dot note-dot"></span> Saved date note</span>
+      </div>
+    </div>
+    <div class="panel day-record-panel" id="calendarDayPanel">
+      <div class="day-record-head">
+        <div>
+          <p class="eyebrow">SELECTED DATE RECORD</p>
+          <h2 id="selectedDateHeading">Click any date above</h2>
+        </div>
+        <button type="button" class="primary" id="openSelectedDayBtn">Open date record &amp; note</button>
+      </div>
+      <div id="selectedDateContent" class="day-record-body"></div>
+    </div>
+  </section>
+  <section class="view" id="view-timer">
+    <div class="section-heading"><div><p class="eyebrow">FOCUS &amp; FLOW</p><h1>Timer</h1><p class="subheading">Give one thing your attention, then take a breath.</p></div></div>
+    <div class="timer-layout"><div class="panel timer-main"><p class="eyebrow">FOCUS TIMER</p><div class="timer-ring"><div id="timerDisplay">25:00</div><span id="timerLabel">Ready when you are</span></div><div class="timer-inputs"><label>Minutes <input id="timerMinutes" type="number" min="1" max="180" value="25"></label><label>Task <input id="timerTask" placeholder="What are you focusing on?"></label></div><div class="button-row"><button type="button" class="primary" id="timerStart">Start</button><button type="button" class="secondary" id="timerReset">Reset</button></div></div>
+    <aside class="panel shadow-card"><div class="moon">☾</div><p class="eyebrow">SHADOW TIMER</p><h2>Quiet mode</h2><p class="muted">A small side timer for the things you do in the background.</p><div id="shadowDisplay" class="shadow-display">00:00</div><div class="button-row"><button type="button" class="secondary" id="shadowStart">Start</button><button type="button" class="secondary" id="shadowReset">Reset</button></div><label class="checkline"><input type="checkbox" id="shadowCountUp" checked> Count upward</label></aside></div>
+  </section>
+  <section class="view" id="view-lucid">
+    <div class="section-heading"><div><p class="eyebrow">DREAM JOURNAL</p><h1>Lucid</h1><p class="subheading">Write down the dream before the little details disappear.</p></div><button type="button" class="primary" data-add="lucid">＋ Record dream</button></div>
+    <div class="panel"><div class="table-toolbar"><span class="tab selected">☾ Dream entries</span><span class="muted">Dreams, signs, feelings, and reality checks</span></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Dream title</th><th>Dream notes</th><th>Lucidity</th><th></th></tr></thead><tbody id="lucidRows"></tbody></table></div></div>
+  </section>
+  <section class="view" id="view-epic">
+    <div class="section-heading"><div><p class="eyebrow">THE BIG &amp; BEAUTIFUL THINGS</p><h1>Epic stuff</h1><p class="subheading">Keep a list of things you want to do, try, and remember.</p></div><button type="button" class="primary" data-add="epic">＋ Add to the list</button></div>
+    <div class="panel"><div class="table-toolbar"><span class="tab selected">✦ Bucket list</span><span class="muted">Tick the box when it’s done—it turns green and records on today’s Calendar.</span></div><div class="table-wrap"><table><thead><tr><th class="tick-head">Done</th><th>Epic thing</th><th>Category</th><th>Notes</th><th></th></tr></thead><tbody id="epicRows"></tbody></table></div></div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h2 id="modalTitle">New entry</h2><button type="button" id="closeModal" class="icon-button">×</button></div><form id="entryForm"><input type="hidden" id="entryId"><input type="hidden" id="entryType">
+  <label class="form-field">Title / activity<input id="entryTitle" placeholder="Give it a name" required></label>
+  <div class="form-grid"><label class="form-field">Date<input id="entryDate" type="date"></label><label class="form-field" id="timeField">Time<input id="entryTime" type="text" placeholder="4:30–4:40 AM"></label></div>
+  <div class="form-grid"><label class="form-field" id="moodField"><span id="moodLabel">Mood</span><select id="entryMood"><option value="">Choose a mood</option><option>Great</option><option>Good</option><option>Okay</option><option>Bad</option><option>Awful</option><option>Grateful</option><option>Excited</option></select></label><label class="form-field" id="statusField">Status<select id="entryStatus"><option>Not started</option><option>In progress</option><option>On hold</option><option>Completed</option></select></label></div>
+  <label class="form-field" id="colorField">Color block <select id="entryColor"><option value="#d7e9df">Sage green</option><option value="#f4e7a9">Butter yellow</option><option value="#dce8f8">Soft blue</option><option value="#efd7e8">Blush pink</option><option value="#e9dff7">Lilac</option><option value="#f5dfce">Peach</option><option value="#e7e7e7">Grey</option></select></label>
+  <label class="form-field">Notes / summary<textarea id="entrySummary" rows="4" placeholder="Write anything you want to remember…"></textarea></label>
+  <div class="modal-actions"><button type="button" class="secondary" id="deleteEntry">Delete</button><span></span><button type="button" class="secondary" id="cancelModal">Cancel</button><button class="primary" type="submit">Save entry</button></div>
+</form></div></div>
+
+<div id="dayModal" class="modal hidden">
+  <div class="modal-card modal-wide">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow" id="dayModalIso"></p>
+        <h2 id="dayModalTitle">Date Record</h2>
+      </div>
+      <button type="button" id="closeDayModal" class="icon-button">×</button>
+    </div>
+    <div class="day-modal-section">
+      <h3>Activities Done on <span id="dayModalDateSpan"></span></h3>
+      <div id="dayActivitiesList" class="day-list"></div>
+      <form id="dayActivityForm" class="inline-record-form">
+        <select id="dayActivitySelect"><option value="">Pick an activity from schedule…</option></select>
+        <input id="dayCustomActivity" type="text" placeholder="Or type an activity done on this date…">
+        <button type="submit" class="secondary">＋ Record activity</button>
+      </form>
+    </div>
+    <div class="day-modal-section">
+      <h3>Calendar Notes for <span id="dayModalNoteDateSpan"></span></h3>
+      <div id="dayNotesList" class="day-list"></div>
+      <form id="dayNoteForm" class="day-note-form">
+        <input type="hidden" id="dayNoteId">
+        <label class="form-field">Note title (mentions date)
+          <input id="dayNoteTitle" type="text" placeholder="Note for this date" required>
+        </label>
+        <label class="form-field">Note details
+          <textarea id="dayNoteSummary" rows="3" placeholder="Write your note for this date…"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="secondary hidden" id="cancelDayNoteEditBtn">Cancel edit</button>
+          <span></span>
+          <button type="button" class="secondary" id="closeDayModalFooter">Close</button>
+          <button type="submit" class="primary" id="saveDayNoteBtn">Save note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="confirmModal" class="modal hidden">
+  <div class="modal-card confirm-card">
+    <div class="modal-head"><h2>Confirm delete</h2><button type="button" id="confirmClose" class="icon-button">×</button></div>
+    <p id="confirmMessage" class="confirm-message">Delete this entry?</p>
+    <div class="modal-actions"><span></span><button type="button" class="secondary" id="confirmCancel">Cancel</button><button type="button" class="primary danger" id="confirmOk">Delete</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="web-adapter.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>
